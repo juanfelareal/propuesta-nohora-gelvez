@@ -162,25 +162,47 @@
 
         @keyframes pillFadeIn { to { opacity: 1; transform: translateY(0); } }
 
-        /* PRINT: genera PDF limpio con 1 slide por pagina */
+        /* PDF MODE: oculta UI y desactiva animaciones para screenshots */
+        body.pdf-mode .navigation,
+        body.pdf-mode .slide-counter,
+        body.pdf-mode .fullscreen-hint,
+        body.pdf-mode .progress { display: none !important; }
+        body.pdf-mode .hero-pill { opacity: 1 !important; transform: none !important; animation: none !important; }
+        body.pdf-mode .slide { transition: none !important; height: 1080px !important; min-height: 1080px !important; width: 1920px !important; }
+        body.pdf-mode .presentation { height: 1080px !important; width: 1920px !important; }
+        body.pdf-mode { height: 1080px !important; width: 1920px !important; background: transparent !important; }
+        html:has(body.pdf-mode) { height: 1080px !important; width: 1920px !important; background: transparent !important; }
+
+        /* PRINT: genera PDF limpio con 1 slide por pagina en landscape */
         @media print {
-            @page { size: landscape; margin: 0; }
-            body { overflow: visible; background: #fff; }
-            .presentation { width: 100%; height: auto; }
+            @page { size: 1280px 720px; margin: 0; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+            html, body { background: #fff !important; overflow: visible !important; width: 1280px !important; height: auto !important; }
+            .presentation { width: 1280px !important; height: auto !important; }
             .slide {
                 position: relative !important;
                 opacity: 1 !important;
                 visibility: visible !important;
                 page-break-after: always;
                 break-after: page;
-                width: 100%;
-                height: 100vh;
-                min-height: 720px;
-                padding: 60px 50px !important;
+                width: 1280px !important;
+                height: 720px !important;
+                padding: 60px 60px !important;
+                overflow: hidden !important;
+                display: flex !important;
             }
             .slide:last-child { page-break-after: auto; }
             .navigation, .slide-counter, .fullscreen-hint, .progress { display: none !important; }
             .hero-pill { opacity: 1 !important; transform: none !important; animation: none !important; }
+            .services-grid { grid-template-columns: repeat(3, 1fr) !important; }
+            .duo-section { grid-template-columns: 1fr 1fr !important; }
+            .features-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .timeline { grid-template-columns: repeat(5, 1fr) !important; }
+            .pricing-row { grid-template-columns: 40px 1fr 150px 90px 160px !important; }
+            .pricing-row.header { display: grid !important; }
+            .pricing-row .pricing-num, .pricing-row .pricing-unit, .pricing-row .pricing-qty { display: block !important; }
+            h1 { font-size: 60px !important; letter-spacing: -2.5px !important; }
+            h2 { font-size: 44px !important; letter-spacing: -1.8px !important; }
         }
 
         @media (max-width: 768px) {
@@ -266,9 +288,9 @@
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">&#127760;</div>
-                    <div class="service-tag">01 &middot; Pago &uacute;nico</div>
+                    <div class="service-tag">01 &middot; Entrega en 1 mes</div>
                     <div class="service-name">Desarrollo de p&aacute;gina web internacional</div>
-                    <div class="service-desc">Un sitio dise&ntilde;ado para vender por fuera de Colombia, listo para recibir tr&aacute;fico y convertir.</div>
+                    <div class="service-desc">Un sitio dise&ntilde;ado para vender por fuera de Colombia, listo para recibir tr&aacute;fico y convertir. <strong>Entrega expr&eacute;s en 30 d&iacute;as.</strong></div>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">&#127912;</div>
@@ -278,7 +300,7 @@
                 </div>
                 <div class="service-card">
                     <div class="service-icon">&#128295;</div>
-                    <div class="service-tag">03 &middot; 5 meses</div>
+                    <div class="service-tag">03 &middot; 7 meses</div>
                     <div class="service-name">Soporte mensual de p&aacute;gina web</div>
                     <div class="service-desc">Cambio de insumos gr&aacute;ficos, precios, productos y ajustes operativos del sitio.</div>
                 </div>
@@ -290,14 +312,14 @@
                 </div>
                 <div class="service-card">
                     <div class="service-icon">&#128231;</div>
-                    <div class="service-tag">05 &middot; 2 meses</div>
+                    <div class="service-tag">05 &middot; 4 meses</div>
                     <div class="service-name">Email marketing</div>
                     <div class="service-desc">Automatizaciones y campa&ntilde;as para convertir visitantes en clientes y recuperar ventas.</div>
                 </div>
                 <div class="service-card" style="background: #0D1B2A; color: #fff;">
                     <div class="service-tag" style="color: #4ADE80;">Inversi&oacute;n total</div>
-                    <div class="service-name" style="color: #fff; font-size: 30px; font-weight: 900; letter-spacing: -1.5px;">$22.098.300</div>
-                    <div class="service-desc" style="color: #94A3B8;">COP &mdash; IVA 19% incluido. Distribuido en los cinco frentes de la propuesta.</div>
+                    <div class="service-name" style="color: #fff; font-size: 30px; font-weight: 900; letter-spacing: -1.5px;">$22.000.000</div>
+                    <div class="service-desc" style="color: #94A3B8;">COP &mdash; Valor final, sin IVA. Distribuido en los cinco frentes de la propuesta.</div>
                 </div>
             </div>
         </div>
@@ -312,16 +334,16 @@
                         <div class="duo-icon">&#127760;</div>
                         <div>
                             <div class="duo-title">P&aacute;gina web internacional</div>
-                            <div class="duo-subtitle">Pago &uacute;nico</div>
+                            <div class="duo-subtitle">Entrega en 1 mes</div>
                         </div>
                     </div>
                     <ul class="duo-list">
+                        <li><strong>Entrega expr&eacute;s en 30 d&iacute;as</strong> desde la firma de la propuesta.</li>
                         <li><strong>Dise&ntilde;o a la medida</strong> alineado con la identidad de Nohora Gelvez.</li>
                         <li><strong>Configuraci&oacute;n internacional:</strong> moneda, idioma y m&eacute;todos de env&iacute;o por fuera de Colombia.</li>
                         <li><strong>Cat&aacute;logo completo</strong> de productos, colecciones y fichas optimizadas para conversi&oacute;n.</li>
                         <li><strong>100% responsive</strong> y optimizada para m&oacute;vil, que es donde compra la mayor&iacute;a de clientes.</li>
                         <li><strong>Pasarelas de pago</strong> y pol&iacute;ticas configuradas para operar con clientes internacionales.</li>
-                        <li><strong>Capacitaci&oacute;n</strong> al equipo para que pueda operar la tienda de forma aut&oacute;noma.</li>
                     </ul>
                 </div>
                 <div class="duo-card">
@@ -371,7 +393,7 @@
                         <div class="duo-icon">&#128231;</div>
                         <div>
                             <div class="duo-title">Email marketing</div>
-                            <div class="duo-subtitle">2 meses</div>
+                            <div class="duo-subtitle">4 meses</div>
                         </div>
                     </div>
                     <ul class="duo-list">
@@ -417,7 +439,7 @@
                     <div class="feature-text"><strong>Reporte mensual</strong> de cambios realizados y solicitudes atendidas.</div>
                 </div>
             </div>
-            <p class="pricing-footnote" style="margin-top: 18px;">Vigencia del soporte: <strong>5 meses</strong> a partir del lanzamiento del sitio.</p>
+            <p class="pricing-footnote" style="margin-top: 18px;">Vigencia del soporte: <strong>7 meses</strong> a partir del lanzamiento del sitio.</p>
         </div>
 
         <!-- ===================== SLIDE 6: INVERSION (LIGHT) ===================== -->
@@ -434,10 +456,10 @@
                 </div>
                 <div class="pricing-row">
                     <div class="pricing-num">01</div>
-                    <div class="pricing-name">Desarrollo de p&aacute;gina web internacional</div>
-                    <div class="pricing-unit">$5.900.000</div>
+                    <div class="pricing-name">Desarrollo de p&aacute;gina web internacional <span style="display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 50px; font-size: 10px; font-weight: 700; background: #DCFCE7; color: #166534; letter-spacing: 1px; text-transform: uppercase; vertical-align: middle;">Entrega 1 mes</span></div>
+                    <div class="pricing-unit">$6.030.000</div>
                     <div class="pricing-qty">1</div>
-                    <div class="pricing-subtotal">$5.900.000</div>
+                    <div class="pricing-subtotal">$6.030.000</div>
                 </div>
                 <div class="pricing-row">
                     <div class="pricing-num">02</div>
@@ -450,8 +472,8 @@
                     <div class="pricing-num">03</div>
                     <div class="pricing-name">Soporte mensual de p&aacute;gina web</div>
                     <div class="pricing-unit">$1.000.000 /mes</div>
-                    <div class="pricing-qty">5 meses</div>
-                    <div class="pricing-subtotal">$5.000.000</div>
+                    <div class="pricing-qty">7 meses</div>
+                    <div class="pricing-subtotal">$7.000.000</div>
                 </div>
                 <div class="pricing-row">
                     <div class="pricing-num">04</div>
@@ -464,32 +486,18 @@
                     <div class="pricing-num">05</div>
                     <div class="pricing-name">Email marketing (automatizaciones + campa&ntilde;as)</div>
                     <div class="pricing-unit">$650.000 /mes</div>
-                    <div class="pricing-qty">2 meses</div>
-                    <div class="pricing-subtotal">$1.300.000</div>
-                </div>
-                <div class="pricing-row total-row">
-                    <div></div>
-                    <div class="pricing-name">Subtotal</div>
-                    <div></div>
-                    <div></div>
-                    <div class="pricing-subtotal">$18.570.000</div>
-                </div>
-                <div class="pricing-row total-row">
-                    <div></div>
-                    <div class="pricing-name">IVA 19%</div>
-                    <div></div>
-                    <div></div>
-                    <div class="pricing-subtotal">$3.528.300</div>
+                    <div class="pricing-qty">4 meses</div>
+                    <div class="pricing-subtotal">$2.600.000</div>
                 </div>
                 <div class="pricing-row grand-total">
                     <div></div>
-                    <div class="pricing-name">Total con IVA</div>
+                    <div class="pricing-name">Total</div>
                     <div></div>
                     <div></div>
-                    <div class="pricing-subtotal">$22.098.300</div>
+                    <div class="pricing-subtotal">$22.000.000</div>
                 </div>
             </div>
-            <p class="pricing-footnote">Los valores est&aacute;n expresados en pesos colombianos (COP). La propuesta tiene una vigencia de <strong>15 d&iacute;as</strong> a partir de su env&iacute;o.</p>
+            <p class="pricing-footnote">Los valores est&aacute;n expresados en pesos colombianos (COP), <strong>sin IVA</strong>. La propuesta tiene una vigencia de <strong>15 d&iacute;as</strong> a partir de su env&iacute;o.</p>
         </div>
 
         <!-- ===================== SLIDE 7: CRONOGRAMA (LIGHT) ===================== -->
@@ -500,58 +508,57 @@
                 <div class="timeline-card">
                     <div class="timeline-dot"></div>
                     <div class="timeline-month">Mes 1</div>
-                    <div class="timeline-title">Arranque y dise&ntilde;o</div>
+                    <div class="timeline-title">Lanzamiento de la web (30 d&iacute;as)</div>
                     <ul class="timeline-list">
                         <li>Kickoff y alineaci&oacute;n</li>
-                        <li>Dise&ntilde;o de la web internacional</li>
-                        <li>Creaci&oacute;n de im&aacute;genes</li>
+                        <li>Dise&ntilde;o, im&aacute;genes y desarrollo</li>
+                        <li>Carga de productos y QA</li>
+                        <li>Go-live del sitio internacional</li>
                         <li>1&ordf; sesi&oacute;n de acompa&ntilde;amiento</li>
                     </ul>
                 </div>
                 <div class="timeline-card">
                     <div class="timeline-dot"></div>
                     <div class="timeline-month">Mes 2</div>
-                    <div class="timeline-title">Desarrollo y lanzamiento</div>
+                    <div class="timeline-title">Arranque integral</div>
                     <ul class="timeline-list">
-                        <li>Desarrollo del sitio</li>
-                        <li>Carga de productos</li>
-                        <li>Pruebas y QA</li>
-                        <li>Go-live de la web</li>
                         <li>Inicio de soporte mensual</li>
+                        <li>Setup de email marketing</li>
+                        <li>Automatizaciones clave</li>
+                        <li>Acompa&ntilde;amiento activo</li>
                     </ul>
                 </div>
                 <div class="timeline-card">
                     <div class="timeline-dot"></div>
                     <div class="timeline-month">Mes 3</div>
-                    <div class="timeline-title">Activaci&oacute;n de email</div>
+                    <div class="timeline-title">Cierre de acompa&ntilde;amiento</div>
                     <ul class="timeline-list">
-                        <li>Setup de email marketing</li>
-                        <li>Automatizaciones clave</li>
-                        <li>1&ordf; campa&ntilde;a</li>
-                        <li>Soporte web activo</li>
-                        <li>Sesiones estrat&eacute;gicas</li>
-                    </ul>
-                </div>
-                <div class="timeline-card">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-month">Mes 4</div>
-                    <div class="timeline-title">Iteraci&oacute;n y escala</div>
-                    <ul class="timeline-list">
-                        <li>2&ordf; ola de campa&ntilde;as</li>
-                        <li>Optimizaci&oacute;n de flujos</li>
+                        <li>1&ordf; ola de campa&ntilde;as email</li>
                         <li>Cierre del acompa&ntilde;amiento</li>
+                        <li>Hoja de ruta para el equipo</li>
                         <li>Soporte web activo</li>
                     </ul>
                 </div>
                 <div class="timeline-card">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-month">Mes 5</div>
-                    <div class="timeline-title">Cierre y entrega</div>
+                    <div class="timeline-month">Meses 4 &ndash; 5</div>
+                    <div class="timeline-title">Ejecuci&oacute;n de email</div>
                     <ul class="timeline-list">
-                        <li>Soporte web final</li>
+                        <li>Campa&ntilde;as mensuales</li>
+                        <li>Optimizaci&oacute;n de flujos</li>
+                        <li>Medici&oacute;n de ingresos por email</li>
+                        <li>Soporte web activo</li>
+                    </ul>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-month">Meses 6 &ndash; 8</div>
+                    <div class="timeline-title">Soporte continuo y entrega</div>
+                    <ul class="timeline-list">
+                        <li>Soporte mensual activo</li>
                         <li>Reporte consolidado</li>
                         <li>Entrega de activos</li>
-                        <li>Hoja de ruta siguiente</li>
+                        <li>Cierre del proyecto</li>
                     </ul>
                 </div>
             </div>
@@ -631,7 +638,14 @@
             else document.exitFullscreen();
         }
 
-        showSlide(1);
+        const params = new URLSearchParams(window.location.search);
+        const initialSlide = parseInt(params.get('slide')) || 1;
+        const pdfMode = params.get('pdf') === '1';
+        currentSlide = initialSlide;
+        if (pdfMode) {
+            document.body.classList.add('pdf-mode');
+        }
+        showSlide(initialSlide);
     </script>
 </body>
 </html>
